@@ -1,0 +1,7 @@
+// Light for the drawn shots: a hot pool on the figure, the rest falls into dark; painted grit on top.
+import {W,H,img,cover,layer} from '../lib.js';
+export function pool(g,{x,y,r=1000,hot='#ffd8c8',mid='#c8604c',dark='#26101a',add='rgba(255,70,40,.6)',ar=720}){g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='multiply';let q=g.createRadialGradient(x,y,40,x,y,r);q.addColorStop(0,hot);q.addColorStop(.38,mid);q.addColorStop(1,dark);g.fillStyle=q;g.fillRect(0,0,W,H);if(add){g.globalCompositeOperation='overlay';q=g.createRadialGradient(x,y,0,x,y,ar);q.addColorStop(0,add);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,W,H);}g.restore();}
+// Paint texture from a real painted plate, so ink drawings sit in the same world as the backgrounds
+export function grit(g,a=.4,{name='p_machine.jpg',ox=0,oy=0,zoom=1.5}={}){const im=img(name);if(!im)return;const [q,h]=layer('grit_a');h.filter='grayscale(1) contrast(1.35) brightness(1.15)';cover(h,im,0,0,W,H,zoom,ox,oy);h.filter='none';g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='soft-light';g.globalAlpha=a;g.drawImage(q,0,0);g.restore();}
+// Painted machine room behind the figure
+export function room(g,{x=0,y=0,zoom=1.25,bri=.5,sat=.6,blur=3,name='p_machine.jpg',flip=false}={}){g.save();g.fillStyle='#0c0c10';g.fillRect(-200,-200,W+400,H+400);const im=img(name);if(im){g.filter=`brightness(${bri}) saturate(${sat}) contrast(1.25) blur(${blur}px)`;if(flip){g.translate(W,0);g.scale(-1,1);}cover(g,im,-60,-60,W+120,H+120,zoom,x,y);}g.restore();}
